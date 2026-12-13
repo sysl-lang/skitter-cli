@@ -11,7 +11,7 @@
 // second is what the first exists to make possible, and both are here because the alternative was a
 // page of instructions telling somebody to export two variables and remember a component name.
 
-import sysl.args.{cli, long_option, parse_or_exit, Cli, Parsed}
+import sysl.args.{options, long_option, parse_or_exit, Parsed}
 import sysl.process.{run, capture, Var, Status, Output}
 import sysl.fs.{read_text, write_text, exists, is_dir, make_dir, remove_file,
                 remove_dir, rename, entries, make_dir_all, set_permissions}
@@ -618,10 +618,10 @@ main(args: []string)
     val id_opt = long_option("id", "application-id", "the id Android knows the app by")
     val name_opt = long_option("name", "app-name", "what appears under the icon")
 
-    val spec = cli("skitter", [id_opt, name_opt],
-                   about = "an Android application written in sysl",
-                   version = __VERSION__,
-                   operands = "<command> [<directory>]")
+    val spec = options("skitter", [id_opt, name_opt],
+                       about = "an Android application written in sysl",
+                       version = __VERSION__,
+                       operands = "<command> [<directory>]")
 
     val p = parse_or_exit(spec, args)
 
